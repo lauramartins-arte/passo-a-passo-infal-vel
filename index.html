@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Primeira Vela Perfeita</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: Georgia, serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f1eb 0%, #e8ddd4 100%);
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #d4a574 0%, #c19653 100%);
+            color: white;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; }
+        .header p { font-size: 1.2rem; opacity: 0.9; }
+        
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .nav-pill {
+            padding: 12px 20px;
+            background: #f8f5f0;
+            border: 2px solid #d4a574;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .nav-pill:hover, .nav-pill.active {
+            background: #c19653;
+            color: white;
+        }
+        
+        .step-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #d4a574;
+        }
+        
+        .step-section.active { display: block; }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .step-number {
+            background: #d4a574;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 20px;
+        }
+        
+        .step-title { font-size: 1.8rem; color: #8b6914; font-weight: bold; }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .content-card {
+            background: #f9f7f4;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #d4a574;
+        }
+        
+        .content-card h3 { color: #8b6914; margin-bottom: 15px; }
+        
+        .material-list { list-style: none; padding: 0; }
+        .material-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: relative;
+            padding-left: 20px;
+        }
+        .material-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #d4a574;
+            font-weight: bold;
+        }
+        
+        .temperature-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .temperature-table th, .temperature-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .temperature-table th {
+            background: #d4a574;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .tip-box {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ffa726;
+        }
+        
+        .tip-box h4 { color: #8b6914; margin-bottom: 10px; }
+        
+        .warning-box {
+            background: #ffebee;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #f44336;
+        }
+        
+        .warning-box h4 { color: #c62828; margin-bottom: 10px; }
+        
+        .checklist-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-left: 5px solid #28a745;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        
+        .checklist-item:hover {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #d4a574;
+            border-radius: 4px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+        
+        .checklist-checkbox.checked {
+            background: #28a745;
+            border-color: #28a745;
+            color: white;
+        }
+        
+        .checklist-text {
+            font-size: 1.1rem;
+            color: #333;
+            flex-grow: 1;
+            transition: color 0.2s ease;
+        }
+        
+        .checklist-item.completed .checklist-text {
+            color: #6c757d;
+            text-decoration: line-through;
+        }
+        
+        .progress-summary {
+            text-align: center;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .progress-summary h3 {
+            color: #8b6914;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #e9ecef;
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #28a745 0%, #20c997 100%);
+            border-radius: 6px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .progress-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #495057;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2rem; }
+            .step-header { flex-direction: column; text-align: center; }
+            .step-number { margin-right: 0; margin-bottom: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MÉTODO PRIMEIRA VELA PERFEITA</h1>
+            <p>Guia completo para criar velas artesanais perfeitas</p>
+        </div>
+
+        <div class="nav-pills">
+            <div class="nav-pill active" onclick="showStep('intro')">Introdução</div>
+            <div class="nav-pill" onclick="showStep('checklist')">Checklist</div>
+            <div class="nav-pill" onclick="showStep('step1')">1. Materiais</div>
+            <div class="nav-pill" onclick="showStep('step2')">2. Espaço</div>
+            <div class="nav-pill" onclick="showStep('step3')">3. Pavio</div>
+            <div class="nav-pill" onclick="showStep('step4')">4. Derreter</div>
+            <div class="nav-pill" onclick="showStep('step5')">5. Fragrância</div>
+            <div class="nav-pill" onclick="showStep('step6')">6. Derrame</div>
+            <div class="nav-pill" onclick="showStep('step7')">7. Resfriamento</div>
+            <div class="nav-pill" onclick="showStep('step8')">8. Desmolde</div>
+            <div class="nav-pill" onclick="showStep('step9')">9. Cura</div>
+            <div class="nav-pill" onclick="showStep('step10')">10. Finalização</div>
+        </div>
+
+        <!-- Checklist -->
+        <div class="step-section" id="checklist">
+            <div class="step-header">
+                <div class="step-number">✓</div>
+                <div class="step-title">Checklist do Método</div>
+            </div>
+            
+            <div class="progress-summary">
+                <h3>Progresso da sua Vela</h3>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="checklistProgress"></div>
+                </div>
+                <div class="progress-text" id="progressText">0 de 10 passos concluídos (0%)</div>
+            </div>
+            
+            <div class="checklist-container">
+                <div class="checklist-item" onclick="toggleCheck(this, 1)">
+                    <div class="checklist-checkbox" id="check1"></div>
+                    <div class="checklist-text">Passo 1: Escolha dos Materiais</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 2)">
+                    <div class="checklist-checkbox" id="check2"></div>
+                    <div class="checklist-text">Passo 2: Preparo do Espaço de Trabalho</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 3)">
+                    <div class="checklist-checkbox" id="check3"></div>
+                    <div class="checklist-text">Passo 3: Preparo do Pavio</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 4)">
+                    <div class="checklist-checkbox" id="check4"></div>
+                    <div class="checklist-text">Passo 4: Derretimento da Cera</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 5)">
+                    <div class="checklist-checkbox" id="check5"></div>
+                    <div class="checklist-text">Passo 5: Adição da Fragrância e Corantes</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 6)">
+                    <div class="checklist-checkbox" id="check6"></div>
+                    <div class="checklist-text">Passo 6: Derrame</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 7)">
+                    <div class="checklist-checkbox" id="check7"></div>
+                    <div class="checklist-text">Passo 7: Resfriamento</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 8)">
+                    <div class="checklist-checkbox" id="check8"></div>
+                    <div class="checklist-text">Passo 8: Desmolde</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 9)">
+                    <div class="checklist-checkbox" id="check9"></div>
+                    <div class="checklist-text">Passo 9: Cura</div>
+                </div>
+                
+                <div class="checklist-item" onclick="toggleCheck(this, 10)">
+                    <div class="checklist-checkbox" id="check10"></div>
+                    <div class="checklist-text">Passo 10: Finalização</div>
+                </div>
+            </div>
+
+            <div class="tip-box" style="margin-top: 30px;">
+                <h4>Como usar este checklist</h4>
+                <p>Marque cada passo conforme você for completando. Isso ajuda a acompanhar seu progresso e garantir que nenhuma etapa seja esquecida!</p>
+            </div>
+        </div>
+
+        <!-- Introdução -->
+        <div class="step-section active" id="intro">
+            <div class="step-header">
+                <div class="step-number">🕯️</div>
+                <div class="step-title">Bem-vinda ao Método</div>
+            </div>
+            
+            <p>Este método foi criado para garantir que você faça sua primeira vela com perfeição, mesmo sem experiência prévia.</p>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Por que é diferente?</h3>
+                    <ul class="material-list">
+                        <li>Foca no essencial para ter sucesso na primeira tentativa</li>
+                        <li>Materiais essenciais sem excessos</li>
+                        <li>Técnicas simples e eficazes</li>
+                        <li>Dicas práticas que garantem resultado impecável</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>O que você vai aprender</h3>
+                    <ul class="material-list">
+                        <li>Produzir velas de maneira eficiente</li>
+                        <li>Usar os melhores materiais e técnicas</li>
+                        <li>Desenvolver suas próprias habilidades</li>
+                        <li>Criar velas únicas e perfeitas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 1: Materiais -->
+        <div class="step-section" id="step1">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title">Escolha os Materiais Essenciais</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Tipos de Cera</h3>
+                    <ul class="material-list">
+                        <li><strong>Parafina:</strong> Fácil de usar, ideal para iniciantes</li>
+                        <li><strong>Soja:</strong> Natural, queima limpa e prolongada</li>
+                        <li><strong>Abelha:</strong> Queima lenta, aroma suave</li>
+                        <li><strong>Coco:</strong> Premium, fixação excepcional</li>
+                        <li><strong>Palma:</strong> Natural, textura cristalina</li>
+                        <li><strong>Gel:</strong> Transparente, efeitos visuais únicos</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>Pavios</h3>
+                    <ul class="material-list">
+                        <li><strong>Algodão:</strong> Mais comum e versátil</li>
+                        <li><strong>Madeira:</strong> Chama larga, som de crepitar</li>
+                    </ul>
+                    
+                    <h3>Fragrâncias</h3>
+                    <ul class="material-list">
+                        <li><strong>Óleos essenciais:</strong> Naturais, aromas delicados</li>
+                        <li><strong>Essências sintéticas:</strong> Mais fortes e variadas</li>
+                        <li><strong>Blends:</strong> Equilíbrio entre fixação e naturalidade</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Corantes e Moldes</h3>
+                <div class="content-grid">
+                    <div>
+                        <strong>Corantes:</strong>
+                        <ul class="material-list">
+                            <li>Em pó - cores vibrantes</li>
+                            <li>Líquido - fácil ajuste</li>
+                            <li>Em bloco - controle preciso</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>Moldes:</strong>
+                        <ul class="material-list">
+                            <li>Silicone - flexíveis</li>
+                            <li>Metal - resistentes</li>
+                            <li>Vidro - para aromáticas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 2: Espaço -->
+        <div class="step-section" id="step2">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">Preparo do Espaço de Trabalho</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Preparação</h3>
+                    <ul class="material-list">
+                        <li>Escolha local bem ventilado</li>
+                        <li>Organize todos os materiais</li>
+                        <li>Use ferramentas de medição</li>
+                        <li>Proteja a superfície de trabalho</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>Segurança</h3>
+                    <ul class="material-list">
+                        <li>Trabalhe com atenção</li>
+                        <li>Use luvas e avental (opcional)</li>
+                        <li>Nunca deixe cera sem supervisão</li>
+                        <li>Mantenha boa ventilação</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ Importante</h4>
+                <p>Sempre mantenha a cera em fogo baixo com termômetro. O superaquecimento pode ser perigoso.</p>
+            </div>
+        </div>
+
+        <!-- Passo 3: Pavio -->
+        <div class="step-section" id="step3">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title">Preparo do Pavio</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Encerar Pavio de Algodão</h3>
+                    <ul class="material-list">
+                        <li>Derreta pequena quantidade de cera</li>
+                        <li>Mergulhe o pavio por 5-10 segundos</li>
+                        <li>Retire e estique até endurecer</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>Pavio de Madeira</h3>
+                    <ul class="material-list">
+                        <li>Mergulhe em óleo vegetal por 30min-2h</li>
+                        <li>Deixe secar em superfície plana</li>
+                        <li>Fixe no suporte metálico</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Dica</h4>
+                <p>Para fixar melhor, pingue uma gota de cera derretida no fundo antes de pressionar o suporte.</p>
+            </div>
+        </div>
+
+        <!-- Passo 4: Derreter -->
+        <div class="step-section" id="step4">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div class="step-title">Derreter a Cera</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Métodos</h3>
+                    <ul class="material-list">
+                        <li><strong>Banho-Maria:</strong> Mais seguro</li>
+                        <li><strong>Fogão Direto:</strong> Grandes quantidades</li>
+                        <li><strong>Micro-ondas:</strong> Pequenas quantidades</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>Temperaturas Ideais</h3>
+                    <table class="temperature-table">
+                        <tr><th>Cera</th><th>Temperatura</th></tr>
+                        <tr><td>Soja</td><td>75°C - 85°C</td></tr>
+                        <tr><td>Parafina</td><td>80°C - 90°C</td></tr>
+                        <tr><td>Coco</td><td>50°C - 65°C</td></tr>
+                        <tr><td>Abelha</td><td>62°C - 75°C</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ Cuidado</h4>
+                <p>Não ultrapasse 100°C - a cera pode queimar e alterar sua composição.</p>
+            </div>
+        </div>
+
+        <!-- Passo 5: Fragrância -->
+        <div class="step-section" id="step5">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <div class="step-title">Adição de Fragrância e Corante</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Quantidade de Essência</h3>
+                    <ul class="material-list">
+                        <li><strong>Óleos essenciais:</strong> 3% - 8%</li>
+                        <li><strong>Essências sintéticas:</strong> 6% - 10%</li>
+                        <li><strong>Blends:</strong> 5% - 8%</li>
+                    </ul>
+                    <div class="tip-box">
+                        <h4>Cálculo</h4>
+                        <p>500g cera × 0,08 = 40g essência (8%)</p>
+                    </div>
+                </div>
+                <div class="content-card">
+                    <h3>Temperaturas para Adição</h3>
+                    <table class="temperature-table">
+                        <tr><th>Cera</th><th>Temp. Essência</th></tr>
+                        <tr><td>Soja</td><td>60°C - 70°C</td></tr>
+                        <tr><td>Parafina</td><td>75°C - 85°C</td></tr>
+                        <tr><td>Coco</td><td>55°C - 65°C</td></tr>
+                        <tr><td>Abelha</td><td>60°C - 70°C</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 6: Derrame -->
+        <div class="step-section" id="step6">
+            <div class="step-header">
+                <div class="step-number">6</div>
+                <div class="step-title">O Derrame</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Temperaturas para Derrame</h3>
+                    <table class="temperature-table">
+                        <tr><th>Cera</th><th>Temp. Derrame</th></tr>
+                        <tr><td>Soja</td><td>55°C - 65°C</td></tr>
+                        <tr><td>Parafina</td><td>60°C - 70°C</td></tr>
+                        <tr><td>Coco</td><td>50°C - 60°C</td></tr>
+                        <tr><td>Abelha</td><td>55°C - 65°C</td></tr>
+                    </table>
+                </div>
+                <div class="content-card">
+                    <h3>Técnicas</h3>
+                    <ul class="material-list">
+                        <li><strong>Lento e contínuo:</strong> Evita bolhas</li>
+                        <li><strong>Em camadas:</strong> Para velas grandes</li>
+                        <li><strong>Baixa temperatura:</strong> Evita manchas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>❌ Evite</h4>
+                <ul class="material-list">
+                    <li>Cera muito quente</li>
+                    <li>Derramar muito rápido</li>
+                    <li>Pavio descentrado</li>
+                    <li>Moldes frios</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Passo 7: Resfriamento -->
+        <div class="step-section" id="step7">
+            <div class="step-header">
+                <div class="step-number">7</div>
+                <div class="step-title">Resfriamento</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Tempo de Resfriamento</h3>
+                    <table class="temperature-table">
+                        <tr><th>Cera</th><th>Tempo</th></tr>
+                        <tr><td>Soja</td><td>12-24h</td></tr>
+                        <tr><td>Parafina</td><td>6-12h</td></tr>
+                        <tr><td>Coco</td><td>12-24h</td></tr>
+                        <tr><td>Abelha</td><td>24-48h</td></tr>
+                    </table>
+                </div>
+                <div class="content-card">
+                    <h3>Ambiente Ideal</h3>
+                    <ul class="material-list">
+                        <li>Temperatura: 20°C - 25°C</li>
+                        <li>Evite locais muito frios</li>
+                        <li>Evite locais muito quentes</li>
+                        <li>Longe de correntes de ar</li>
+                        <li>Superfície plana</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passo 8: Desmolde -->
+        <div class="step-section" id="step8">
+            <div class="step-header">
+                <div class="step-number">8</div>
+                <div class="step-title">Desmolde</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Técnicas por Molde</h3>
+                    <ul class="material-list">
+                        <li><strong>Silicone:</strong> Aperte laterais suavemente</li>
+                        <li><strong>Metal:</strong> Freezer 5-10min, bata levemente</li>
+                        <li><strong>Plástico:</strong> Torça levemente</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>Preparação</h3>
+                    <ul class="material-list">
+                        <li>Silicone: não precisa untar</li>
+                        <li>Metal: unte com óleo vegetal</li>
+                        <li>Plástico: camada fina de óleo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Se grudar</h4>
+                <p>Coloque no freezer por 5-10 minutos para a cera contrair e soltar mais facilmente.</p>
+            </div>
+        </div>
+
+        <!-- Passo 9: Cura -->
+        <div class="step-section" id="step9">
+            <div class="step-header">
+                <div class="step-number">9</div>
+                <div class="step-title">Cura</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Tempo de Cura</h3>
+                    <table class="temperature-table">
+                        <tr><th>Cera</th><th>Tempo</th></tr>
+                        <tr><td>Soja</td><td>7-14 dias</td></tr>
+                        <tr><td>Parafina</td><td>24-48h</td></tr>
+                        <tr><td>Coco</td><td>5-10 dias</td></tr>
+                        <tr><td>Abelha</td><td>7-14 dias</td></tr>
+                    </table>
+                </div>
+                <div class="content-card">
+                    <h3>Como Curar</h3>
+                    <ul class="material-list">
+                        <li>Local fresco e seco</li>
+                        <li>Longe da luz direta</li>
+                        <li>Tampe para preservar aroma</li>
+                        <li>Evite empilhar velas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <h4>💡 Por que curar?</h4>
+                <p>A cura permite que fragrância e cera se combinem completamente, melhorando fixação do aroma e queima uniforme.</p>
+            </div>
+        </div>
+
+        <!-- Passo 10: Finalização -->
+        <div class="step-section" id="step10">
+            <div class="step-header">
+                <div class="step-number">10</div>
+                <div class="step-title">Finalização</div>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <h3>Inspeção Final</h3>
+                    <ul class="material-list">
+                        <li>Verifique alinhamento do pavio</li>
+                        <li>Superfície lisa e uniforme</li>
+                        <li>Limpe o recipiente</li>
+                        <li>Verifique rachaduras</li>
+                    </ul>
+                </div>
+                <div class="content-card">
+                    <h3>Armazenamento</h3>
+                    <ul class="material-list">
+                        <li>Longe da luz direta</li>
+                        <li>Evite temperaturas extremas</li>
+                        <li>Cubra para preservar fragrância</li>
+                        <li>Local fresco e seco</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h3>Para Queima Perfeita</h3>
+                <ul class="material-list">
+                    <li>Primeira queima: deixe formar "piscina" completa</li>
+                    <li>Corte pavio a 0,5cm antes de cada uso</li>
+                    <li>Não queime por mais de 3-4 horas</li>
+                    <li>Evite correntes de ar</li>
+                    <li>Use apagador em vez de soprar</li>
+                </ul>
+            </div>
+
+            <div class="tip-box">
+                <h4>🎉 Parabéns!</h4>
+                <p>Você completou sua primeira vela perfeita! Continue experimentando e aprimorando suas técnicas.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let checkedItems = new Set();
+        
+        function showStep(stepId) {
+            // Hide all sections
+            document.querySelectorAll('.step-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all pills
+            document.querySelectorAll('.nav-pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(stepId).classList.add('active');
+            
+            // Add active class to clicked pill
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheck(item, stepNumber) {
+            const checkbox = item.querySelector('.checklist-checkbox');
+            
+            if (checkedItems.has(stepNumber)) {
+                // Uncheck
+                checkedItems.delete(stepNumber);
+                checkbox.classList.remove('checked');
+                checkbox.innerHTML = '';
+                item.classList.remove('completed');
+            } else {
+                // Check
+                checkedItems.add(stepNumber);
+                checkbox.classList.add('checked');
+                checkbox.innerHTML = '✓';
+                item.classList.add('completed');
+            }
+            
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const totalSteps = 10;
+            const completedSteps = checkedItems.size;
+            const percentage = Math.round((completedSteps / totalSteps) * 100);
+            
+            // Update progress bar
+            document.getElementById('checklistProgress').style.width = percentage + '%';
+            
+            // Update progress text
+            document.getElementById('progressText').textContent = 
+                `${completedSteps} de ${totalSteps} passos concluídos (${percentage}%)`;
+        }
+    </script>
+</body>
+</html>
